@@ -20,7 +20,15 @@ export async function nativeTemplateDocument(document,fetcher=fetch){
   return [t.id,{...t,published,...(published?{title:r.display_name,purpose:r.short_summary,description:r.editorial_description,license:r.license,access_limits:r.access_limits,revision:r.revision,updated_at:r.updated_at}:{}),files:t.files.map(f=>({...f,download_url:published?'/api/template-download?'+new URLSearchParams({id:String(t.id),format:f.format}):null}))}];
  }));
  if(document.template){const template=approved.get(document.template.id);return {...document,template,downloadsAvailable:template?.published===true};}
- return {...document,listing:{...document.listing,publishedCount:[...approved.values()].filter(t=>t.published).length,items:document.listing.items.map(t=>({...t,...approved.get(t.id)}))}};
+ const published = [...approved.values()].filter(template => template.published);
+ const listing = {
+  ...document.listing,
+  publishedCount: published.length,
+  items: document.listing.items.map(template => ({...template, ...approved.get(template.id)}))
+ };
+ if (document.type !== 'templates') return {...document, listing};
+ const templateDirectory = Object.groupBy(published.map(({slug, title, category}) => ({slug, title, category})), item => item.category);
+ return {...document, listing, templateDirectory};
 }
 export async function nativeTemplateApprovals(fetcher=fetch){
  const [{listing},pages]=await Promise.all([
