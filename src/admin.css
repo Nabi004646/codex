@@ -5,3 +5,214 @@
 .admin-submission-list{display:grid;gap:1rem;margin-block:1rem}.admin-submission{border:1px solid var(--line,#d6dad5);border-radius:10px;padding:1rem;min-width:0}.admin-submission a{overflow-wrap:anywhere}.preserve-lines{white-space:pre-wrap}.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.5rem 0}.setup-card{border:1px solid var(--line,#d6dad5);border-radius:10px;padding:1.1rem;min-width:0}.setup-card p{overflow-wrap:anywhere}.setup-card strong{display:block}.setup-status{font-weight:600;color:#325c39}.setup-action{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 
 .admin-section[id],#editable-resources{scroll-margin-top:90px}
+
+html:has(.atlas-admin) { color-scheme: dark; background: #0d100f; }
+
+.atlas-admin {
+  --bg: #0d100f;
+  --admin-surface: #141817;
+  --admin-input: #0e1210;
+  --line: #303a34;
+  --ink: #edf3ef;
+  --muted: #a4b2aa;
+  --admin-accent: #a4f481;
+  --yellow: var(--admin-accent);
+  --admin-accent-ink: #10190c;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  accent-color: var(--admin-accent);
+}
+
+.atlas-admin .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 64px;
+  height: 64px;
+  background: var(--admin-surface);
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+.atlas-admin .site-header .wordmark { color: var(--ink); }
+.atlas-admin .site-header > p { color: var(--muted); }
+.atlas-admin .site-header nav button { min-height: 44px; }
+.atlas-admin .site-header nav :is(a, button):hover { color: var(--admin-accent); }
+.atlas-admin .eyebrow { color: var(--admin-accent); }
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  max-width: 1480px;
+  margin: 0 auto;
+  padding-top: 30px;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 94px;
+  align-self: start;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--admin-surface);
+}
+
+.admin-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .16s ease, background-color .16s ease;
+}
+
+.admin-sidebar a:hover { color: var(--ink); background: #222a25; }
+.admin-sidebar a[aria-current] { color: var(--admin-accent); background: #202d23; }
+.admin-sidebar svg, .admin-session svg, .admin-with-icon svg { flex-shrink: 0; }
+.admin-section-picker { display: none; }
+.admin-dashboard-content { min-width: 0; }
+.admin-dashboard-content :is(.admin-section[id], #overview, #download-admin-title) { scroll-margin-top: 90px; }
+
+.admin-overview-heading { gap: 16px; margin-bottom: 18px; }
+.admin-overview-heading h1 { margin: 0; }
+.admin-session, .admin-totals, .admin-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-session { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.admin-session [role="timer"] { font-variant-numeric: tabular-nums; }
+.admin-totals { justify-content: space-between; flex-wrap: wrap; margin-top: 12px; }
+.admin-totals .admin-sync-status { margin: 0; }
+.atlas-admin .admin-with-icon { display: inline-flex; justify-content: center; }
+
+.atlas-admin :is(.admin-gate, .admin-metrics > div, .admin-section, .admin-dialog, .main-search, .tap-keyboard) {
+  background: var(--admin-surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.atlas-admin .admin-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.admin-metrics > div { padding: 16px; border-radius: 10px; }
+.admin-metrics span { display: flex; align-items: center; gap: 8px; min-height: 27px; }
+.admin-metrics svg { color: var(--admin-accent); flex-shrink: 0; }
+.admin-metrics strong { font-size: clamp(21px, 3vw, 32px); font-variant-numeric: tabular-nums; }
+.admin-section { min-width: 0; }
+.admin-section .admin-heading { flex-wrap: wrap; }
+.atlas-admin th { color: var(--muted); font-weight: 650; }
+
+.atlas-admin :is(input:not([type=checkbox]), select, textarea) {
+  background: var(--admin-input);
+  border-color: #516056;
+  color: var(--ink);
+}
+
+.atlas-admin :is(.primary-button, .search-submit, .publish-check > button, .tap-keyboard button[aria-pressed="true"]) {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: var(--admin-accent-ink);
+  box-shadow: none;
+}
+.atlas-admin :is(.primary-button, .search-submit, .publish-check > button):hover:not(:disabled) { background: #baf99e; }
+
+.atlas-admin :is(.subtle-button, .tap-keyboard button:not([aria-pressed="true"]), .admin-public-search li button) {
+  background: #222b25;
+  border-color: #516056;
+  color: var(--ink);
+  box-shadow: none;
+}
+.atlas-admin .subtle-button { min-height: 40px; padding: 8px 12px; border: 1px solid #516056; border-radius: 6px; font-size: 13px; }
+.atlas-admin .subtle-button:hover:not(:disabled) { background: #303d33; }
+
+.atlas-admin :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+
+.atlas-admin :is(.setup-status, .admin-submission a, .setup-action) { color: var(--admin-accent); }
+.atlas-admin :is(.admin-editor-inline, .admin-publication-checklist, pre) { background: var(--admin-input); border-color: var(--line); }
+.atlas-admin .catalog-readiness progress { accent-color: var(--admin-accent); }
+.atlas-admin [role="alert"] { color: #ffc2ad; }
+.atlas-admin .admin-message { background: #202d23; border-color: #506b54; }
+.atlas-admin .admin-message:has([role="alert"]) { background: #34201c; border-color: #875245; }
+.admin-dialog-backdrop { background: rgb(0 0 0 / .72); }
+
+.admin-feedback {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 20px;
+  width: min(400px, calc(100% - 40px));
+  z-index: 140;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.admin-feedback .admin-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  box-shadow: 0 8px 30px #0008;
+  animation: admin-appear .18s ease-out;
+}
+.admin-feedback p { margin: 0; }
+.admin-feedback button { display: grid; place-items: center; flex: 0 0 32px; min-height: 36px; }
+.admin-dialog { animation: admin-appear .18s ease-out; }
+
+@keyframes admin-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 850px) {
+  .admin-workspace { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0; }
+  .admin-sidebar {
+    top: 64px;
+    z-index: 10;
+    max-height: none;
+    margin-inline: -15px;
+    padding: 8px 15px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+  }
+  .admin-sidebar a { display: none; }
+  .admin-section-picker { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .admin-section-picker span { flex-shrink: 0; }
+  .atlas-admin .admin-section-picker select { width: auto; min-height: 44px; }
+  .atlas-admin .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-dashboard-content :is(.admin-section[id], #overview, #download-admin-title) { scroll-margin-top: 138px; }
+  .atlas-admin .admin-metrics > div:first-child { grid-column: auto; }
+  .admin-overview-heading { flex-direction: row; align-items: center; }
+}
+
+@media (max-width: 380px) {
+  .atlas-admin .site-header .wordmark > span { font-size: 14px; }
+  .atlas-admin .site-header nav { gap: 8px; }
+  .admin-overview-heading h1 { font-size: 29px; }
+  .admin-overview-heading .primary-button { margin-inline: 0; }
+  .admin-metrics > div { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar a { transition: none; }
+  .admin-feedback .admin-message, .admin-dialog { animation: none; }
+}
