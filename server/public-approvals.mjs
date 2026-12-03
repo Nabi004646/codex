@@ -5,7 +5,7 @@ import {articles,kits} from './public-content.mjs';
 import {quickTemplates} from '../data/quick-templates.mjs';
 import {workspaceHelp} from '../data/workspace-help.mjs';
 const ORIGIN='https://freeresourceatlas.com',REVIEWED='2026-11-16T00:00:00.000Z';
-const record=(path,title,description,evidence)=>({path,title,description,locale:'en',publication:'published',index_intent:'index',canonical_url:ORIGIN+path,last_meaningful_change:REVIEWED,reviewed_at:REVIEWED,review_type:'Original editorial content and source documentation reviewed; no hands-on benchmark claimed',evidence});
+const record=(path,title,description,evidence,lastChange=REVIEWED)=>({path,title,description,locale:'en',publication:'published',index_intent:'index',canonical_url:ORIGIN+path,last_meaningful_change:lastChange,reviewed_at:REVIEWED,review_type:'Original editorial content and source documentation reviewed; no hands-on benchmark claimed',evidence});
 export const publicApprovals=[
  ...keywordGuides.map(g=>record(g.path,g.title,g.description,['data/keyword-guides.mjs',...g.sources])),
  record('/templates','Original editable templates and checklists','Browse 100 original templates with PDF previews and editable document or spreadsheet sources. Check each template’s live download availability and CC BY 4.0 attribution terms.',['data/template-release-v2.json','src/TemplatePages.tsx']),
@@ -20,7 +20,7 @@ export const publicApprovals=[
  record('/collections','Resource collections by topic','Browse useful collections for creating, developing, studying and everyday work. Follow original sources and check each resource’s access conditions.',['server/public-content.mjs','data/taxonomy.json']),
  record('/blog','Practical guides for apps, free tools and useful projects','Follow original, source-linked guides for safer app choices, accessible web projects, research, video, documents and choosing free software.',['server/public-content.mjs','data/additional-articles.mjs']),
  record('/guides','Start with one useful resource','Choose a useful guide, check its evidence, complete a small project and keep an editable result or reproducible record of your work.',['server/public-content.mjs','src/PublicPages.tsx']),
- ...articles.filter(a=>a.state==='published'&&a.source_checked_at&&a.sources.length>=3).map(a=>record('/blog/'+a.slug,a.title,a.description,['server/public-content.mjs','data/additional-articles.mjs',...a.sources])),
+ ...articles.filter(a=>a.state==='published'&&a.source_checked_at&&a.sources.length>=3).map(a=>record('/blog/'+a.slug,a.title,a.description,['server/public-content.mjs','data/additional-articles.mjs',...a.sources],a.updated_at+'T00:00:00.000Z')),
  record('/kits','Project starter kits for useful small projects','Choose a short project, inspect the suggested resources and work toward one deliverable with a concrete finish check.',['server/public-content.mjs','data/audience-hubs.mjs']),
  ...kits.map(k=>record('/kits/'+k.slug,k.title,k.description,['server/public-content.mjs',k.guide_path||'/blog/'+k.guide])),
  ...quickTemplates.map(t=>record('/templates/quick/'+t.slug,t.title,t.purpose,['data/quick-templates.mjs','src/TemplateWorkbench.tsx'])),
