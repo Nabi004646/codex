@@ -15,6 +15,7 @@ import sys
 ORIGIN = "https://freeresourceatlas.com"
 HOST = urlsplit(ORIGIN).hostname
 PRIVATE = re.compile(r"^/(?:admin|api|preview)(?:/|$)")
+EMAIL_PROTECTION = "/cdn-cgi/l/email-protection"
 PRIORITY = ("/", "/guides", "/blog", "/templates", "/sources")
 REDIRECTS = {301, 302, 303, 307, 308}
 AGENT = "FreeResourceAtlas-SEO-Audit/1.0"
@@ -62,6 +63,7 @@ class Document(HTMLParser):
             self.title += data
 
 def get(url):
+    status = 0
     for _ in range(2):
         try:
             response = build_opener(NoRedirect).open(Request(url, headers={"User-Agent": AGENT}), timeout=18)
@@ -80,13 +82,13 @@ def get(url):
                     return 0, headers, b""
         except OSError:
             continue
-    return 0, {}, b""
+    return status, {}, b""
 
 def public_link(link, source):
     try:
         url = urldefrag(urljoin(source, link))[0]
         parts = urlsplit(url)
-        if parts.netloc.lower() in (HOST, "www." + HOST) and parts.scheme in ("http", "https") and not PRIVATE.match(parts.path):
+        if parts.netloc.lower() in (HOST, "www." + HOST) and parts.scheme in ("http", "https") and not PRIVATE.match(parts.path) and parts.path != EMAIL_PROTECTION:
             return url
     except ValueError:
         pass
