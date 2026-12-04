@@ -24,9 +24,11 @@ export function createRuntime({render,template,fetcher=fetch,cache=null}){
   if(['/api/submissions','/api/submissions/withdraw'].includes(url.pathname))return submissionResponse(request,{fetcher});
   if(request.method==='POST'&&['/api/interaction/outbound','/api/interaction/template-download'].includes(url.pathname)){
    const origin=request.headers.get('Origin');
-   const sameOrigin=origin===url.origin&&request.headers.get('Sec-Fetch-Site')==='same-origin';
+   const fetchSite=request.headers.get('Sec-Fetch-Site');
+   const sameOrigin=origin===url.origin&&(!fetchSite||fetchSite==='same-origin');
+   const hasPayload=Number(request.headers.get('Content-Length')||0)!==0||request.headers.has('Transfer-Encoding')||request.headers.has('Content-Type');
    const optedOut=request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1';
-   const accepted=publicInteractionHost(url,env)&&sameOrigin&&!request.body&&!optedOut;
+   const accepted=publicInteractionHost(url,env)&&sameOrigin&&!hasPayload&&!url.search&&!optedOut;
    return new Response(null,{status:accepted?204:403,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   }
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{...security,Allow:'GET, HEAD','Cache-Control':'no-store'}});
