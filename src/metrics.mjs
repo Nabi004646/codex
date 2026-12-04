@@ -5,6 +5,6 @@ export function recordEvent(type) {
   method: 'POST',
   keepalive: true,
   credentials: 'omit',
-  referrerPolicy: 'no-referrer',
+  referrerPolicy: 'origin',
  }).catch(() => {});
 }
