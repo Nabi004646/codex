@@ -1,3 +1,5 @@
+import {recordEvent} from './metrics.mjs';
+
 const generalPath = '/templates/free-software-evaluation-checklist';
 const businessPath = '/templates/us-small-business-free-software-evaluation-checklist';
 
@@ -12,9 +14,15 @@ const csvCell = (value:string) => '"' + value.replaceAll('"','""') + '"';
 const csv = [columns, ...options.map(({name,fit,test}) => [name,fit,test])]
  .map(row => row.map(csvCell).join(',')).join('\r\n');
 
+export function ExampleLink({path}:{path:string}) {
+ if (path === generalPath) return <a className="subtle-button" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)} download="filled-software-evaluation-example.csv" onClick={()=>recordEvent('template-download')}>Download filled example (CSV)</a>;
+ if (path === businessPath) return <a className="subtle-button" href="#worked-example">See the handover example</a>;
+ return null;
+}
+
 export default function SoftwareEvaluationExample({path}:{path:string}) {
  if (path === businessPath) {
-  return <section className="article-section">
+  return <section id="worked-example" className="article-section">
    <h2>Small-business example: hand over a shared inventory sheet</h2>
    <p>Two staff members maintain a fictional inventory workbook while the owner reviews it. The must-haves are separate staff access, an owner-controlled account, and an editable export that a second person can restore.</p>
    <ol className="practical-steps">
@@ -27,7 +35,7 @@ export default function SoftwareEvaluationExample({path}:{path:string}) {
  }
  if (path !== generalPath) return null;
 
- return <section className="article-section">
+ return <section id="worked-example" className="article-section">
   <h2>Filled example: compare three tools for the same workbook</h2>
   <p>Suppose you need to open a 20-row inventory workbook, correct one count, then export a copy a colleague can reopen. The table shows how to turn published features into tests. The next checks are proposed, so the example makes no claims about observed test results.</p>
   <div className="comparison-scroll" role="region" aria-label="Spreadsheet comparison preview" tabIndex={0}>
@@ -39,7 +47,7 @@ export default function SoftwareEvaluationExample({path}:{path:string}) {
    </table>
   </div>
   <p>Next step: try Calc first if offline editing is mandatory. Try Sheets or Excel for the web first if two people must edit together. Record the result of the export check before choosing either.</p>
-  <p><a className="primary-button" href={'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)} download="filled-software-evaluation-example.csv">Download the filled spreadsheet example (CSV)</a></p>
+
   <p><a href={businessPath}>Use the small-business checklist for ownership, access, and handover</a>.</p>
  </section>;
 }

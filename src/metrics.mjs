@@ -1,3 +1,10 @@
-// Staging has no analytics collector. Public interactions must not send queries,
-// identifiers or outbound events to an unconnected legacy endpoint.
-export function recordEvent(_event){}
+export function recordEvent(type) {
+ if (!['outbound', 'template-download'].includes(type) || location.hostname !== 'freeresourceatlas.com') return;
+ if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+ void fetch('/api/interaction/' + type, {
+  method: 'POST',
+  keepalive: true,
+  credentials: 'omit',
+  referrerPolicy: 'no-referrer',
+ }).catch(() => {});
+}
