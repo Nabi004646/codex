@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-04",
+  "checked_on": "2026-12-05",
   "release_date": "2026-11-19",
   "platforms": [
     "PS5",
@@ -24,6 +24,10 @@
     {
       "title": "Rockstar Support — regional pre-load and release times",
       "url": "https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s"
+    },
+    {
+      "title": "Rockstar Support — platforms, editions and versions",
+      "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
     }
   ],
   "questions": [
@@ -34,8 +38,8 @@
     },
     {
       "id": "platforms",
-      "title": "Is GTA 6 coming to PC, PS4 or Xbox One?",
-      "answer": "The checked official game page lists PS5 and Xbox Series X|S. A PC release date is not listed in the checked announcement. Do not infer a Steam, PS4 or Xbox One release from an unofficial store listing or a download advertisement."
+      "title": "Can I play GTA 6 on PC, PS4 or Xbox One?",
+      "answer": "Rockstar lists native versions for PS5 and Xbox Series X|S. A PC release date is not listed, and Rockstar lists no native PS4 or Xbox One version. Rockstar Support lists Xbox Cloud Gaming on Xbox One separately."
     },
     {
       "id": "price",
