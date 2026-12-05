@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-16",
+  "checked_on": "2026-12-05",
   "release_date": "2026-11-19",
   "platforms": [
     "PS5",
@@ -14,8 +14,8 @@
       "url": "https://www.rockstargames.com/VI"
     },
     {
-      "title": "Rockstar announcement of the release date",
-      "url": "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026"
+      "title": "Rockstar Games — Grand Theft Auto VI: Out Now",
+      "url": "https://www.rockstargames.com/VI/out-now"
     },
     {
       "title": "Rockstar — official purchase options",
@@ -24,28 +24,32 @@
     {
       "title": "Rockstar Support — regional pre-load and release times",
       "url": "https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s"
+    },
+    {
+      "title": "Rockstar Support — platforms, editions and versions",
+      "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
     }
   ],
   "questions": [
     {
       "id": "release",
-      "title": "When does GTA 6 come out?",
-      "answer": "Rockstar lists November 19, 2026 for PlayStation 5 and Xbox Series X|S. The linked support notice describes a midnight local-time release. Older 2025 and May 2026 dates are not the current announced date. Check Rockstar for any subsequent change."
+      "title": "When did GTA 6 come out?",
+      "answer": "Grand Theft Auto VI launched on November 19, 2026. Rockstar confirms it is available worldwide for PlayStation 5 and Xbox Series X|S."
     },
     {
       "id": "platforms",
-      "title": "Is GTA 6 coming to PC, PS4 or Xbox One?",
-      "answer": "The checked official game page lists PS5 and Xbox Series X|S. A PC release date is not listed in the checked announcement. Do not infer a Steam, PS4 or Xbox One release from an unofficial store listing or a download advertisement."
+      "title": "Can I play GTA 6 on PC, PS4 or Xbox One?",
+      "answer": "Rockstar lists native versions for PS5 and Xbox Series X|S. A PC release date is not listed, and Rockstar lists no native PS4 or Xbox One version. Rockstar Support lists Xbox Cloud Gaming on Xbox One separately."
     },
     {
       "id": "price",
-      "title": "How much is GTA 6 and where can I pre-order?",
-      "answer": "GTA VI is a paid game. Use Rockstar’s official purchase page and your console store to check the actual edition, country, currency, taxes and physical or digital format. This directory does not invent regional prices, retailer stock, Ultimate or collector editions, or bundled controllers."
+      "title": "How much is GTA 6 and where can I buy it?",
+      "answer": "GTA VI is a paid game. Check Rockstar’s purchase page or your console store for the editions, prices, taxes and physical or digital formats available in your country."
     },
     {
       "id": "download",
-      "title": "When can I preload GTA 6 and how big is the download?",
-      "answer": "The linked Rockstar Support notice gives November 10, 2026 as the start of console preloading, with platform-specific timing. Check the notice and your own console’s store for current requirements. We have not independently confirmed a universal download size. This site does not distribute the game or offer a PC installer."
+      "title": "Where do I download GTA 6 and how much space does it need?",
+      "answer": "Use the PlayStation or Xbox store on a supported console and check the listing for current storage requirements. Download size can vary by platform and updates."
     },
     {
       "id": "media",
@@ -55,7 +59,7 @@
     {
       "id": "online",
       "title": "Does the console launch date also confirm every GTA Online detail?",
-      "answer": "A date for the base game does not establish every online mode, feature or platform schedule. Follow Rockstar’s own announcements for those details. This page records the checked announcement and does not turn a rumor into a confirmed launch feature."
+      "answer": "Check Rockstar’s latest official announcements for online modes, features and schedules. The November 19, 2026 release date applies to the base game."
     }
   ]
 }
