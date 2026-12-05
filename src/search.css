@@ -64,3 +64,6 @@
 .library-shell .sidebar-count{gap:12px;white-space:normal;align-items:center}
 .library-shell .sidebar-count>button:first-child{min-width:0;text-align:start;line-height:1.6;overflow-wrap:anywhere}
 .library-shell .sidebar-count>.mobile-close{flex-shrink:0}
+
+.library-shell .home-entry-links{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0}
+.library-shell .home-entry-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px}

@@ -15,12 +15,22 @@ import {queryLive} from './live.mjs';
 import {templateListing,templateStagingSource} from './templates.mjs';
 import {queryPreview} from './preview.mjs';import {publishedSearch,publicRows,publicRpc} from './published.mjs';import {sitemapIndex,sitemapPage,sitemapRoute} from './sitemaps.mjs';
 const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'};
+const publicInteractionHost=(url,env)=>url.origin==='https://freeresourceatlas.com'&&['public-discovery','production'].includes(env.ATLAS_MODE);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store'}});
 export function createRuntime({render,template,fetcher=fetch,cache=null}){
  const htmlRevision=template.match(/src="\/assets\/([^"/]+)"/)?.[1]||'local';
  return async function handle(request,env={},ctx={waitUntil:()=>{}}){
   const url=new URL(request.url),production=env.ATLAS_MODE==='production',privatePath=/^\/admin(?:\/|$)/.test(url.pathname);
   if(['/api/submissions','/api/submissions/withdraw'].includes(url.pathname))return submissionResponse(request,{fetcher});
+  if(request.method==='POST'&&['/api/interaction/outbound','/api/interaction/template-download'].includes(url.pathname)){
+   const origin=request.headers.get('Origin');
+   const fetchSite=request.headers.get('Sec-Fetch-Site');
+   const sameOrigin=origin===url.origin&&(!fetchSite||fetchSite==='same-origin');
+   const hasPayload=Number(request.headers.get('Content-Length')||0)!==0||request.headers.has('Transfer-Encoding')||request.headers.has('Content-Type');
+   const optedOut=request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1';
+   const accepted=publicInteractionHost(url,env)&&sameOrigin&&!hasPayload&&!url.search&&!optedOut;
+   return new Response(null,{status:accepted?204:403,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  }
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{...security,Allow:'GET, HEAD','Cache-Control':'no-store'}});
   const publicDiscovery=env.ATLAS_MODE==='public-discovery'&&url.hostname==='freeresourceatlas.com';
   if(env.ATLAS_MODE==='public-discovery'&&['freeresourceatlas.com','www.freeresourceatlas.com'].includes(url.hostname)&&(url.protocol!=='https:'||url.hostname.startsWith('www.')))return new Response(null,{status:308,headers:{Location:'https://freeresourceatlas.com'+url.pathname+url.search,'Cache-Control':'public, max-age=3600'}});
