@@ -1,3 +1,4 @@
+import {tasks} from './laptop-tasks.mjs';
 import {audienceHubs} from '../data/audience-hubs.mjs';
 import {keywordGuides,keywordGuideSummaries} from '../data/keyword-guides.mjs';
 import {alternativeGuides} from '../data/alternatives-guides.mjs';
@@ -23,7 +24,7 @@ export function publicData(path,params={}){
  if(p==='/toolkits')return {...page,type:'toolkits'};
  if(p==='/compare'){const ids=[...new Set(String(params.ids||'').split(',').filter(x=>/^[A-Za-z0-9_-]{1,80}$/.test(x)))].slice(0,4);return {...page,type:'compare',resources:ids.map(id=>catalog.find(r=>r.id===id)).filter(Boolean),hasIds:!!ids.length};}
  if(p==='/alternatives')return {...page,type:'alternatives',resources:resources(['GIMP','Krita','Penpot','Shotcut','Kdenlive','LibreOffice','Node-RED','Activepieces'])};
- if(p==='/low-spec-tools')return {...page,type:'low-spec',resources:catalog.filter(r=>r.device_details?.minimum_ram_gb)};
+ if(p==='/low-spec-tools')return {...page,type:'low-spec',tasks,resources:catalog.filter(r=>r.device_details?.minimum_ram_gb)};
  if(p==='/contact'||p==='/submit')return {...page,type:'draft-form',suggestion:p==='/submit'};
  if(p==='/authors/nabin-kunwar')return {...page,type:'author'};
  const policy=policies[parts[0]];return {...page,type:'policy',policy,storage:parts[0]==='cookies'||parts[0]==='privacy'};
