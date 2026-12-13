@@ -34,6 +34,8 @@ export function createRuntime({render,template,fetcher=fetch,cache=null}){
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{...security,Allow:'GET, HEAD','Cache-Control':'no-store'}});
   const publicDiscovery=env.ATLAS_MODE==='public-discovery'&&url.hostname==='freeresourceatlas.com';
   if(env.ATLAS_MODE==='public-discovery'&&['freeresourceatlas.com','www.freeresourceatlas.com'].includes(url.hostname)&&(url.protocol!=='https:'||url.hostname.startsWith('www.')))return new Response(null,{status:308,headers:{Location:'https://freeresourceatlas.com'+url.pathname+url.search,'Cache-Control':'public, max-age=3600'}});
+  const indexNowKey='662767f25d87ce9bdcfabf42691826e7';
+  if(publicDiscovery&&url.pathname==='/'+indexNowKey+'.txt')return new Response(request.method==='HEAD'?null:indexNowKey,{headers:{...security,'Content-Type':'text/plain','X-Robots-Tag':'noindex'}});
   if(publicDiscovery&&!privatePath){const canonical=canonicalPathname(url.pathname);if(canonical!==url.pathname)return new Response(null,{status:308,headers:{Location:canonical+url.search,'Cache-Control':'public, max-age=3600'}});}
   const discovery=!production&&env.ATLAS_CATALOG==='discovery';
   const readAsset=async path=>{if(!env.ASSETS)throw Error('Catalog assets unavailable');const response=await env.ASSETS.fetch(new Request(url.origin+path));if(!response.ok)throw Error('Catalog asset unavailable');return response.json();};

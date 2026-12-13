@@ -6,6 +6,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const compact=(value,max=200)=>{const text=String(value||'').replace(/\s+/g,' ').trim();return text.length<=max?text:text.slice(0,max-1).replace(/\s+\S*$/,'')+'…';};
 const names={selector:'Choose resources by goal and platform',widgets:'Embed a curated resource list',workflows:'Build and save a practical resource workflow',planner:'Printable project planning sheet',downloads:'Download links, files and platform details','gta-release':'GTA 6 release date, platforms and official links',templates:'Original editable templates and checklists',finder:'Find resources for your task',blog:'Practical guides for free resources',guides:'Start with one useful resource',toolkits:'Your resource toolkits',compare:'Compare your resource shortlist',alternatives:'Free alternatives by the work you need to do','low-spec':'Free tools for basic laptops',kits:'Project starter kits',author:'Nabin Kunwar — maintainer','draft-form':'Suggestions and corrections'};
 const evaluationTemplates = {
+ 'deployment-rollback-checklist': {
+  title:'Free Deployment Rollback Plan Checklist (Word + PDF)',
+  description:'Download a deployment rollback checklist in Word or PDF. Use the filled CSV example to assign owners, set rollback thresholds and verify service recovery.',
+ },
+ 'small-business-startup-tasks-checklist': {
+  title:'Free Small Business Startup Checklist (Word + PDF)',
+  description:'Plan your first customer test with a free startup checklist in Word or PDF. Get a filled CSV example covering scope, trial costs and launch decisions.',
+ },
  'free-software-evaluation-checklist': {
   title:'Free Software Evaluation Template + Filled CSV Example',
   description:'Download a free software evaluation checklist in DOCX or PDF. See a filled three-tool comparison and download the example CSV to plan your own test.',
