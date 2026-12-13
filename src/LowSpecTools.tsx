@@ -1,23 +1,9 @@
+import {RelatedGuides,LaptopFinder,PdfTrial,StudentKit} from './AtlasGuide';
 import {useState} from 'react';
 import {PublicShell} from './PublicPages';
 import {recordEvent} from './metrics.mjs';
 
-const tasks = [
- {label:'Code on a modest laptop', picks:[
-  {name:'Geany', platform:'Linux Mint and Windows', source:'https://github.com/geany/geany', action:'Open a small project and search across files. For C, install a compiler separately and try building one file.'},
- ]},
- {label:'Read PDFs and edit documents', picks:[
-  {name:'Xreader', platform:'Linux Mint', source:'https://github.com/linuxmint/xreader', action:'Open a PDF, search for a phrase, and try the print preview.'},
-  {name:'SumatraPDF', platform:'Windows', source:'https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation', action:'Open a PDF, check text search and bookmarks, and try a scanned file you actually use.'},
-  {name:'Xournal++', platform:'Linux Mint and Windows', source:'https://github.com/xournalpp/xournalpp', action:'Annotate a copy of a PDF, export it, and reopen the result to check the markup.'},
-  {name:'LibreOffice', platform:'Linux Mint and Windows', source:'https://www.libreoffice.org/system-requirements/', action:'Edit a copy of a real document, then reopen the exported file and verify the layout.'},
- ]},
- {label:'Make a short video', picks:[
-  {name:'Shotcut', platform:'Linux Mint and Windows', source:'https://www.shotcut.org/FAQ/', action:'Import one SD clip, trim it and export it. The published 4 GB minimum applies to SD. For HD, Shotcut lists 8 GB.'},
- ]},
-];
-
-export default function LowSpecTools({resources}:any) {
+export default function LowSpecTools({resources,tasks}:any) {
  const [shareStatus,setShareStatus]=useState('');
  async function copyLink() {
   try {
@@ -36,6 +22,16 @@ export default function LowSpecTools({resources}:any) {
    <button type="button" className="subtle-button" onClick={copyLink}>Copy guide link</button>
    <span role="status">{shareStatus}</span>
   </div>
+  <nav className="atlas-links"><a href="#finder">Find a match</a><a href="#student-kit">Linux Mint student kit</a><a href="#pdf-test">PDF speed test</a><a href="#video">Video editing</a></nav>
+  <LaptopFinder resources={resources}/>
+  <section className="article-section" id="video">
+   <h2>Can I edit video with 4 GB of RAM?</h2>
+   <p>Yes, for standard definition. <a href="https://shotcut.org/FAQ/">Shotcut</a> and <a href="https://docs.kdenlive.org/en/getting_started/installation.html">Kdenlive</a> specify 4 GB for SD, 8 GB for HD and 16 GB for 4K.</p>
+   <h3>Can I work offline?</h3><p>Once Shotcut and your media are on disk, you can edit locally without signing in. Make a short export before committing to the whole project.</p>
+   <h3>What if the preview lags?</h3><p>Try a lower preview resolution or proxy clips. Export ten seconds from the original footage and check the audio sync and image quality. <a href="/alternatives/adobe-premiere">Compare free Premiere alternatives</a>.</p>
+  </section>
+  <StudentKit/>
+  <PdfTrial/>
   {tasks.map(({label,picks})=><section className="article-section" key={label}>
    <h2>{label}</h2>
    <ul className="low-spec-picks">
@@ -61,5 +57,6 @@ export default function LowSpecTools({resources}:any) {
    </div>
    <p><a href="/blog/choose-tools-for-a-basic-laptop">Read the small-laptop selection guide</a></p>
   </section>
+  <RelatedGuides/>
  </PublicShell>;
 }

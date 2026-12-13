@@ -22,7 +22,7 @@ export function createRuntime({render,template,fetcher=fetch,cache=null}){
  return async function handle(request,env={},ctx={waitUntil:()=>{}}){
   const url=new URL(request.url),production=env.ATLAS_MODE==='production',privatePath=/^\/admin(?:\/|$)/.test(url.pathname);
   if(['/api/submissions','/api/submissions/withdraw'].includes(url.pathname))return submissionResponse(request,{fetcher});
-  if(request.method==='POST'&&['/api/interaction/outbound','/api/interaction/template-download'].includes(url.pathname)){
+  if(request.method==='POST'&&/^\/api\/interaction\/(outbound|template-download|empty-search)(\/(home|laptop|templates|alternatives|other))?$/.test(url.pathname)){
    const origin=request.headers.get('Origin');
    const fetchSite=request.headers.get('Sec-Fetch-Site');
    const sameOrigin=origin===url.origin&&(!fetchSite||fetchSite==='same-origin');

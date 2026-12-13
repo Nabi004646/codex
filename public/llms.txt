@@ -19,7 +19,6 @@ A discovered listing is not automatically reviewed, free, secure, tested or inde
 - [Task finder](https://freeresourceatlas.com/finder)
 - [Workflow builder](https://freeresourceatlas.com/workflows)
 - [Templates and previews](https://freeresourceatlas.com/templates)
-- [Owner-published download links](https://freeresourceatlas.com/downloads)
 
 The original template collection has 100 published templates with 240 licensed native files. Use the live template pages for available formats and download links. No ranking, security, income or compatibility guarantee is made. This document describes the website; it is not an indexing or AI-citation mechanism.
 
