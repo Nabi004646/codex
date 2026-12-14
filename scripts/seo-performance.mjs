@@ -50,7 +50,8 @@ function topRows(report,withQuery,limit){
 // No table write is produced if any requested provider report failed.
 export function prepareWindow(input){
  const {engine,property,start,end,observedAt}=input;
- if(!Object.hasOwn(properties,engine)||property!==properties[engine] && !(engine==='bing' && property==='https://www.freeresourceatlas.com'))throw Error('Unexpected search property');
+ const bingAlias=engine==='bing' && (property===`${origin}/` || property==='https://www.freeresourceatlas.com');
+ if(!Object.hasOwn(properties,engine) || (property!==properties[engine] && !bingAlias))throw Error('Unexpected search property');
  if(!dayValid(start)||!dayValid(end)||offsetDay(start,6)!==end)throw Error('Expected seven consecutive reporting dates');
  if(typeof observedAt!=='string'||!Number.isFinite(Date.parse(observedAt)))throw Error('Missing observation timestamp');
  const timestamp=new Date(observedAt).toISOString();
